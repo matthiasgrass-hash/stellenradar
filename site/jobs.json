@@ -1,0 +1,202 @@
+{
+ "generated": "2026-12-21T20:04:01+00:00",
+ "sources": [
+  {
+   "name": "GE HealthCare",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=GE+HealthCare&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Philips",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Philips&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Dräger",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Dr%C3%A4ger&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Medtronic",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Medtronic&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Siemens Healthineers",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Siemens+Healthineers&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Canon Medical",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Canon+Medical&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Fujifilm",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Fujifilm&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Stryker",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Stryker&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Johnson & Johnson",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Johnson+%26+Johnson&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Abbott",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Abbott&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Boston Scientific",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Boston+Scientific&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "B. Braun",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=B.+Braun&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Olympus",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Olympus&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Zeiss",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Zeiss&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Getinge",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Getinge&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Baxter",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Baxter&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Becton Dickinson",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Becton+Dickinson&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Esaote",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Esaote&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Hologic",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Hologic&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "Varian",
+   "source": "Bundesagentur",
+   "ok": false,
+   "count": 0,
+   "error": "403 Client Error: No match found for request for url: https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?was=Varian&angebotsart=1&page=1&size=100"
+  },
+  {
+   "name": "GE HealthCare",
+   "source": "Herstellerseite",
+   "ok": false,
+   "count": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://gehc.wd5.myworkdayjobs.com/wday/cxs/gehc/GEHC_ExternalSite/jobs"
+  },
+  {
+   "name": "Philips",
+   "source": "Herstellerseite",
+   "ok": false,
+   "count": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://philips.wd3.myworkdayjobs.com/wday/cxs/philips/jobs-and-careers/jobs"
+  },
+  {
+   "name": "Medtronic",
+   "source": "Herstellerseite",
+   "ok": false,
+   "count": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://medtronic.wd1.myworkdayjobs.com/wday/cxs/medtronic/MedtronicCareers/jobs"
+  },
+  {
+   "name": "Siemens Healthineers",
+   "source": "Herstellerseite",
+   "ok": false,
+   "count": 0,
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "name": "Stryker",
+   "source": "Herstellerseite",
+   "ok": false,
+   "count": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://stryker.wd1.myworkdayjobs.com/wday/cxs/stryker/StrykerCareers/jobs"
+  },
+  {
+   "name": "Johnson & Johnson",
+   "source": "Herstellerseite",
+   "ok": false,
+   "count": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://jj.wd5.myworkdayjobs.com/wday/cxs/jj/JJ/jobs"
+  },
+  {
+   "name": "Abbott",
+   "source": "Herstellerseite",
+   "ok": false,
+   "count": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://abbott.wd5.myworkdayjobs.com/wday/cxs/abbott/abbottcareers/jobs"
+  },
+  {
+   "name": "Baxter",
+   "source": "Herstellerseite",
+   "ok": false,
+   "count": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://baxter.wd1.myworkdayjobs.com/wday/cxs/baxter/baxter/jobs"
+  }
+ ],
+ "jobs": []
+}

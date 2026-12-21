@@ -1,0 +1,30 @@
+{
+  "companies": [
+    "GE HealthCare",
+    "Philips",
+    "Dräger",
+    "Medtronic",
+    "Siemens Healthineers",
+    "Canon Medical",
+    "Fujifilm",
+    "Stryker",
+    "Johnson & Johnson MedTech",
+    "Abbott",
+    "Boston Scientific",
+    "B. Braun",
+    "Olympus",
+    "Zeiss",
+    "Getinge",
+    "Baxter",
+    "Becton Dickinson",
+    "Esaote",
+    "Hologic",
+    "Varian"
+  ],
+  "title_filter": "projekt|project|program|installation|implement|inbetriebnahme|commissioning|delivery|site|bauleit|construction|service manager|lifecycle",
+  "countries": {
+    "DE": "Deutschland",
+    "IT": "Italien"
+  },
+  "max_jobs": 300
+}

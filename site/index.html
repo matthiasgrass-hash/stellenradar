@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stellenradar</title>
+<meta name="description" content="Persönliches Job-Dashboard: Stellen bei Medizintechnik-Herstellern in Deutschland und Italien, bewertet nach Lebenslauf.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e2f1f6);--card:light-dark(#fff,#0b2f3e);--line:light-dark(#b7d8e3,#1b4a5c);--mut:light-dark(#3b5d69,#9cbdc8);--acc:#ff2e7e;--mid:light-dark(#1f7f9a,#5cc3df);--low:light-dark(#9db7c0,#4d6f7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;margin:0;line-height:1.05}
+h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+h2{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px;color:var(--mut);font-size:14px}
+header .top b{color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:600}
+.lede{color:var(--mut);margin:12px 0 0;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs b{display:block;font:500 clamp(28px,4vw,42px)/1 "Space Grotesk",sans-serif}
+.figs span{font-size:14px;color:var(--mut)}
+.figs .hot b{color:var(--acc)}
+.scale{position:relative;height:96px;margin:28px 0 4px}
+.scale .track{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--ink)}
+.scale .zone{position:absolute;top:30px;height:30px;left:70%;right:0;background:color-mix(in srgb,var(--acc) 16%,transparent);border-left:2px solid var(--acc)}
+.scale .tick{position:absolute;top:66px;font-size:13px;color:var(--mut);transform:translateX(-50%)}
+.scale .dot{position:absolute;top:37px;width:16px;height:16px;border-radius:50%;margin-left:-8px;background:var(--low);border:2px solid var(--bg);cursor:pointer;padding:0;min-height:0}
+.scale .dot.m{background:var(--mid)}.scale .dot.h{background:var(--acc)}
+.scale .lab{position:absolute;top:0;font-size:13px;white-space:nowrap;transform:translateX(-100%);color:var(--ink);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+button,.btn{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+#msg{font-size:14px;color:var(--mut)}
+#msg.err{color:var(--acc)}
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;width:180px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+main.band{background:var(--card);border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(20px,4vw,48px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:38px;padding:0 14px;font-size:14px;border-color:var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+input[type=text],textarea,select{font:16px/1.4 Inter,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical}
+input[type=range]{accent-color:var(--acc);width:140px}
+ol#list{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sc{text-align:center}
+.sc b{display:block;font:600 30px/1 "Space Grotesk",sans-serif;color:var(--low)}
+.sc.m b{color:var(--mid)}.sc.h b{color:var(--acc)}
+.sc span{font-size:13px;color:var(--mut)}
+.sc .meter{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.sc .meter i{display:block;height:100%;background:currentColor}
+.sc.h .meter i{background:var(--acc)}.sc.m .meter i{background:var(--mid)}.sc .meter i{background:var(--low)}
+.job h3{font-size:19px;line-height:1.25}
+.job h3 a{text-decoration:none}.job h3 a:hover{text-decoration:underline}
+.meta{font-size:14px;color:var(--mut);margin-top:4px}
+.meta .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin-left:4px}
+.meta .tag.st{border-color:var(--acc);color:var(--acc)}
+.why,.gap{margin:8px 0 0;font-size:15px;max-width:68ch}
+.gap{color:var(--mut)}
+.why::before{content:"Passt: ";font-weight:600}
+.gap::before{content:"Lücke: ";font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts button{min-height:36px;padding:0 12px;font-size:13px;border-color:var(--line);font-weight:500}
+.acts button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.det{font-size:14px;color:var(--mut);margin-top:8px;white-space:pre-line;max-height:260px;overflow:auto}
+.det:empty{display:none}
+.empty{padding:40px 0;color:var(--mut)}
+aside h2{margin-bottom:6px}
+aside section{margin-bottom:26px}
+aside p{font-size:14px;color:var(--mut);margin:4px 0 8px}
+aside label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.note{font-size:14px;background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:3px solid var(--acc);padding:10px 12px;margin:0 0 10px}
+footer.band{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:52px minmax(0,1fr);gap:12px}.sc b{font-size:24px}.scale .lab{display:none}}
+dialog{border:1.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:22px}dialog::backdrop{background:rgba(6,34,46,.45)}
+dialog p{font-size:15px;margin:8px 0}.src{font-size:13px;color:var(--mut);margin:0;padding:0;list-style:none;columns:2 260px}.src .bad{color:var(--acc)}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top"><b>Stellenradar</b><span id="stand">Lädt …</span></div>
+  <h1 id="finding">Medizintechnik-Stellen in Deutschland und Italien</h1>
+  <p class="lede">Stellen von den Karriereseiten der Hersteller und großen Jobbörsen, gefunden per Websuche und mit einer Passung von 0 bis 100 zu deinem Lebenslauf. „Jobsearch“ holt neue Stellen; das dauert etwa fünf bis zehn Minuten. Zusätzlich läuft die Suche jeden Morgen von selbst.</p>
+  <div class="figs" id="figs"></div>
+  <div class="scale" id="scale" aria-label="Verteilung der Passung"></div>
+  <div class="bar">
+   <button class="pri" id="go" type="button">Jobsearch</button>
+   <div class="prog" id="prog"><i></i></div>
+   <span id="msg" role="status"></span>
+  </div>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap">
+  <h2>Stellen nach Passung</h2>
+  <div class="filters">
+   <div class="seg" id="views">
+    <button type="button" data-v="alle" aria-pressed="true">Offen</button>
+    <button type="button" data-v="merken" aria-pressed="false">Gemerkt</button>
+    <button type="button" data-v="beworben" aria-pressed="false">Beworben</button>
+    <button type="button" data-v="nein" aria-pressed="false">Ausgeblendet</button>
+   </div>
+   <div class="seg" id="lands">
+    <button type="button" data-c="" aria-pressed="true">DE und IT</button>
+    <button type="button" data-c="DE" aria-pressed="false">Deutschland</button>
+    <button type="button" data-c="IT" aria-pressed="false">Italien</button>
+   </div>
+   <label class="ck">Ab <input type="range" id="minScore" min="0" max="90" step="10" value="0"> <span id="minOut">0</span></label>
+  </div>
+  <ol id="list"><li class="empty">Lädt die Stellen …</li></ol>
+ </div>
+</main>
+<footer class="band"><div class="wrap">
+ <p>Suche beim letzten Lauf (je vier Firmen pro Suche):</p>
+ <ul class="src" id="src"></ul>
+ <p>Stellen von Herstellerseiten und Jobbörsen tragen oft kein Datum – prüfe vor der Bewerbung, ob sie noch offen sind. Treffer bleiben 21 Tage in der Liste. Merken, Beworben und Ausblenden werden nur in diesem Browser gespeichert. <button type="button" id="forget" style="min-height:36px;font-size:13px;padding:0 12px">GitHub-Token vergessen</button></p>
+</div></footer>
+
+<dialog id="dlg">
+ <form id="tokForm" method="dialog">
+  <h2>Einmalig: GitHub-Token</h2>
+  <p>Der Knopf startet die Suche auf GitHub. Dafür braucht diese Seite einmalig ein Token, das nur in diesem Browser gespeichert wird.</p>
+  <p>1. Öffne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.<br>
+  2. Repository access: „Only select repositories“ → <b>stellenradar</b>.<br>
+  3. Repository permissions: <b>Actions: Read and write</b>. Sonst nichts.<br>
+  4. Token erzeugen, kopieren und hier einfügen.</p>
+  <label class="f" for="tok" style="display:block;font-weight:600;margin:12px 0 4px">Token</label>
+  <input type="text" id="tok" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+  <div class="bar"><button class="pri" type="submit" value="ok">Speichern und suchen</button><button type="submit" value="cancel" formnovalidate>Abbrechen</button></div>
+ </form>
+</dialog>
+
+<script>
+{
+const OWNER='matthiasgrass-hash',REPO='stellenradar',WF='jobsearch.yml';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
+const parseDay=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fmtDay=s=>{const d=parseDay(s);return d?d.toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'}):''};
+const cls=s=>s>=70?'h':s>=50?'m':'';
+const LS='stellenradar.status',TK='stellenradar.gh';
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let data={jobs:[],sources:[]},status=ls.get(LS,{}),S={view:'alle',cc:'',min:0},busy=false;
+const hk=s=>{let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
+
+function visible(){
+ return data.jobs.filter(j=>{const st=status[j.key]||'';
+  if(S.view==='alle'?st==='nein':st!==S.view)return false;
+  if(S.cc&&j.country!==S.cc)return false;
+  if(S.view==='alle'&&j.score<S.min)return false;return true});
+}
+function render(){
+ const open=data.jobs.filter(j=>status[j.key]!=='nein'&&(!S.cc||j.country===S.cc));
+ const good=open.filter(j=>j.score>=70);
+ $('#finding').textContent=!open.length?'Noch keine Stellen geladen':good.length?`${good.length} von ${open.length} Stellen passen gut zu deinem Lebenslauf`:`Bester Treffer: ${Math.max(...open.map(j=>j.score))} von 100`;
+ $('#figs').innerHTML=[[open.length,'Offene Stellen'],[good.length,'Passung ab 70','hot'],[new Set(open.map(j=>j.company)).size,'Firmen mit Treffern'],[Object.values(status).filter(s=>s==='beworben').length,'Beworben']].map(([n,l,c])=>`<div class="${c||''}"><b>${n}</b><span>${l}</span></div>`).join('');
+ const dots=[...open].sort((a,b)=>b.score-a.score);
+ $('#scale').innerHTML='<div class="zone"></div><div class="track"></div>'+[0,50,70,100].map(t=>`<span class="tick" style="left:${t}%">${t}</span>`).join('')+
+  dots.map(j=>`<button class="dot ${cls(j.score)}" style="left:${j.score}%" data-k="${esc(j.key)}" title="${esc(j.score+' – '+j.title+' · '+j.company)}" aria-label="${esc(j.score+' Punkte: '+j.title)}"></button>`).join('')+
+  (dots[0]?`<span class="lab" style="left:${Math.max(dots[0].score,30)}%">${esc(dots[0].company)}: ${dots[0].score}</span>`:'');
+ const v=visible();
+ $('#list').innerHTML=v.length?v.map(item).join(''):`<li class="empty">${S.view==='alle'?'Keine Stelle in diesem Filter. Senke die Mindest-Passung oder klicke auf „Jobsearch“.':'Hier ist noch nichts. Markiere Stellen in der Liste „Offen“.'}</li>`;
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+ document.querySelectorAll('#lands button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.cc));
+}
+function item(j){
+ const st=status[j.key]||'',u=okUrl(j.url);
+ const B=(k,l)=>`<button type="button" data-act="${k}" aria-pressed="${st===k}">${l}</button>`;
+ const tags=[j.country==='IT'?'Italien':'',j.source,j.scored_by==='Stichwort'?'Stichwort-Bewertung':''].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')+(st&&st!=='nein'?`<span class="tag st">${st==='merken'?'gemerkt':'beworben'}</span>`:'');
+ return `<li class="job" id="j-${hk(j.key)}" data-k="${esc(j.key)}"><div class="sc ${cls(j.score)}"><b>${esc(j.score)}</b><span>Passung</span><div class="meter"><i style="width:${+j.score||0}%"></i></div></div>
+ <div><h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(j.title)}</a>`:esc(j.title)}</h3>
+ <div class="meta">${esc(j.company)} · ${esc(j.loc)}${j.date?' · '+esc(fmtDay(j.date)):j.posted?' · '+esc(j.posted):''} ${tags}</div>
+ ${j.why&&j.why!=='Stichwortabgleich'?`<p class="why">${esc(j.why)}</p>`:''}${j.gaps?`<p class="gap">${esc(j.gaps)}</p>`:''}
+ <div class="acts">${B('merken','Merken')}${B('beworben','Beworben')}${B('nein','Ausblenden')}</div></div></li>`;
+}
+async function load(){
+ try{
+  const r=await fetch('jobs.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  data=await r.json();data.jobs=Array.isArray(data.jobs)?data.jobs:[];
+  const g=new Date(data.generated);$('#stand').textContent='Stand: '+(isNaN(g)?'–':g.toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
+  $('#src').innerHTML=(data.sources||[]).map(s=>`<li class="${s.ok?'':'bad'}">${esc(s.name)} (${esc(s.source)}): ${s.ok?esc(s.count)+' Stellen':'Fehler'}</li>`).join('');
+  render();
+ }catch(e){$('#list').innerHTML='<li class="empty">Noch keine Daten. Klicke auf „Jobsearch“, der erste Lauf legt sie an.</li>';$('#stand').textContent='Stand: –'}
+}
+
+const say=(t,err)=>{const m=$('#msg');m.textContent=t;m.classList.toggle('err',!!err)};
+const prog=f=>{const p=$('#prog');p.style.display=f<0?'none':'block';p.firstElementChild.style.width=Math.round(Math.max(0,f)*100)+'%'};
+const gh=(path,opt={})=>fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{...opt,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+ls.get(TK,''),...(opt.body?{'Content-Type':'application/json'}:{})}});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+async function jobsearch(){
+ if(busy)return;
+ if(!ls.get(TK,'')){$('#tok').value='';$('#dlg').showModal();return}
+ busy=true;$('#go').disabled=true;prog(.05);say('Starte die Suche auf GitHub …');
+ const t0=Date.now();
+ try{
+  const r=await gh('/actions/workflows/'+WF+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+  if(r.status===401||r.status===403||r.status===404){localStorage.removeItem(TK);throw new Error('Das Token wurde abgelehnt. Klicke erneut auf „Jobsearch“ und füge ein neues ein (Actions: Read and write, nur dieses Repository).')}
+  if(!r.ok)throw new Error('GitHub hat die Suche nicht gestartet ('+r.status+').');
+  let run=null;
+  for(let i=0;i<120;i++){
+   await wait(i<3?4000:8000);
+   const q=await gh('/actions/workflows/'+WF+'/runs?per_page=5&event=workflow_dispatch');
+   if(q.ok){const js=await q.json();run=(js.workflow_runs||[]).find(x=>new Date(x.created_at).getTime()>=t0-60000)||run}
+   const sec=Math.round((Date.now()-t0)/1000);
+   prog(Math.min(.95,sec/480));
+   if(!run){say(`Warte auf GitHub … ${sec} s`);continue}
+   if(run.status!=='completed'){say(`Suche läuft (${run.status==='queued'?'in der Warteschlange':'holt und bewertet Stellen'}) … ${sec} s`);continue}
+   if(run.conclusion!=='success')throw new Error('Der Lauf ist fehlgeschlagen. Details im Actions-Tab auf GitHub.');
+   break;
+  }
+  if(!run||run.status!=='completed')throw new Error('Der Lauf braucht ungewöhnlich lange. Lade die Seite später neu.');
+  say('Fertig – lade neue Stellen …');await wait(5000);await load();say('Jobsearch fertig.');
+ }catch(e){say(e.message||'Unbekannter Fehler.',1)}
+ busy=false;$('#go').disabled=false;prog(-1);
+}
+
+$('#go').addEventListener('click',jobsearch);
+$('#dlg').addEventListener('close',()=>{const v=$('#tok').value.trim();if($('#dlg').returnValue==='ok'&&v){ls.set(TK,v);$('#tok').value='';jobsearch()}else $('#tok').value=''});
+$('#forget').addEventListener('click',()=>{localStorage.removeItem(TK);say('Token aus diesem Browser entfernt.')});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;render()}});
+$('#lands').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cc=b.dataset.c;render()}});
+$('#minScore').addEventListener('input',e=>{S.min=+e.target.value;$('#minOut').textContent=S.min;render()});
+$('#scale').addEventListener('click',e=>{const d=e.target.closest('.dot');if(!d)return;document.getElementById('j-'+hk(d.dataset.k))?.scrollIntoView({block:'center'})});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const k=b.closest('.job').dataset.k,a=b.dataset.act;if(status[k]===a)delete status[k];else status[k]=a;ls.set(LS,status);render()});
+load();
+}
+</script>
+</body>
+</html>

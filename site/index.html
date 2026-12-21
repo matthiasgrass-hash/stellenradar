@@ -97,7 +97,7 @@ dialog p{font-size:15px;margin:8px 0}.src{font-size:13px;color:var(--mut);margin
  <div class="wrap">
   <div class="top"><b>Stellenradar</b><span id="stand">Lädt …</span></div>
   <h1 id="finding">Medizintechnik-Stellen in Deutschland und Italien</h1>
-  <p class="lede">Stellen von den Karriereseiten der Hersteller und großen Jobbörsen, gefunden per Websuche und mit einer Passung von 0 bis 100 zu deinem Lebenslauf. „Jobsearch“ holt neue Stellen; das dauert etwa fünf bis zehn Minuten. Zusätzlich läuft die Suche jeden Morgen von selbst.</p>
+  <p class="lede">Stellen der Hersteller aus der Job-Suchmaschine Adzuna, jede mit einer Passung von 0 bis 100 nach Rolle, Branche und Ort aus deinem Lebenslauf. „Jobsearch“ holt neue Stellen; das dauert etwa vier Minuten. Zusätzlich läuft die Suche jeden Morgen von selbst.</p>
   <div class="figs" id="figs"></div>
   <div class="scale" id="scale" aria-label="Verteilung der Passung"></div>
   <div class="bar">
@@ -128,7 +128,7 @@ dialog p{font-size:15px;margin:8px 0}.src{font-size:13px;color:var(--mut);margin
  </div>
 </main>
 <footer class="band"><div class="wrap">
- <p>Suche beim letzten Lauf (je vier Firmen pro Suche):</p>
+ <p>Suche beim letzten Lauf:</p>
  <ul class="src" id="src"></ul>
  <p>Stellen von Herstellerseiten und Jobbörsen tragen oft kein Datum – prüfe vor der Bewerbung, ob sie noch offen sind. Treffer bleiben 21 Tage in der Liste. Merken, Beworben und Ausblenden werden nur in diesem Browser gespeichert. <button type="button" id="forget" style="min-height:36px;font-size:13px;padding:0 12px">GitHub-Token vergessen</button></p>
 </div></footer>
@@ -221,7 +221,7 @@ async function jobsearch(){
    const q=await gh('/actions/workflows/'+WF+'/runs?per_page=5&event=workflow_dispatch');
    if(q.ok){const js=await q.json();run=(js.workflow_runs||[]).find(x=>new Date(x.created_at).getTime()>=t0-60000)||run}
    const sec=Math.round((Date.now()-t0)/1000);
-   prog(Math.min(.95,sec/480));
+   prog(Math.min(.95,sec/260));
    if(!run){say(`Warte auf GitHub … ${sec} s`);continue}
    if(run.status!=='completed'){say(`Suche läuft (${run.status==='queued'?'in der Warteschlange':'holt und bewertet Stellen'}) … ${sec} s`);continue}
    if(run.conclusion!=='success')throw new Error('Der Lauf ist fehlgeschlagen. Details im Actions-Tab auf GitHub.');

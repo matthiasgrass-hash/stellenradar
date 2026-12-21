@@ -25,6 +25,8 @@ jobs:
       - run: pip install anthropic pydantic
       - name: Stellen holen und bewerten
         env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PROFILE: ${{ secrets.PROFILE }}
         run: python scripts/jobsearch.py
